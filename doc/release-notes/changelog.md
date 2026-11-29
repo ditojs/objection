@@ -1,5 +1,11 @@
 # Changelog
 
+## 3.9.6
+
+### Fixes
+
+- `$set()`, `fromJson()` and `fromDatabaseJson()` skip `__proto__` keys, e.g. from `JSON.parse()` of a request body. They assigned them, which replaced the prototype of the model instance with the given object: the model was no longer an instance of its class and inherited the given props, and `fromJson()` threw a `TypeError` [#592](https://github.com/ditojs/objection/pull/592)
+
 ## 3.9.5
 
 ### Fixes
