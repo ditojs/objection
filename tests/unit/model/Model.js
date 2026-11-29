@@ -37,6 +37,18 @@ describe('Model', () => {
       expect(model).not.toHaveProperty('b');
     });
 
+    it('should skip __proto__', () => {
+      const json = JSON.parse('{ "a": 1, "__proto__": { "b": 2 } }');
+
+      for (const model of [Model1.fromJson(json), new Model1().$set(json)]) {
+        expect(model).toBeInstanceOf(Model1);
+        expect(model.a).toBe(1);
+        expect(model.b).toBeUndefined();
+        expect(model.$toJson().b).toBeUndefined();
+        expect(model.$clone().b).toBeUndefined();
+      }
+    });
+
     it('should call $parseJson', () => {
       let calls = 0;
       let json = { a: 1 };
@@ -946,6 +958,15 @@ describe('Model', () => {
       expect(model.e[0]).toBe(3);
       expect(model.e[1]).toBe(4);
       expect(model.e[2].f).toBe('str2');
+    });
+
+    it('should skip __proto__', () => {
+      const model = Model1.fromDatabaseJson(JSON.parse('{ "a": 1, "__proto__": { "b": 2 } }'));
+
+      expect(model).toBeInstanceOf(Model1);
+      expect(model.a).toBe(1);
+      expect(model.b).toBeUndefined();
+      expect(model.$toDatabaseJson().b).toBeUndefined();
     });
 
     it('should call $parseDatabaseJson', () => {
