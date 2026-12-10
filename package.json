@@ -80,7 +80,7 @@
     "mocha": "^11.2.2",
     "mysql": "^2.18.1",
     "pg": "^8.15.6",
-    "prettier": "3.10.1",
+    "prettier": "3.10.2",
     "sqlite3": "^5.1.7",
     "tedious": "^20.4.3",
     "typescript": "^5.9.3",
