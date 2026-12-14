@@ -128,6 +128,15 @@ await Person.query().findById(1).myCustomMethod(1);
 
 Methods that override query builder methods can use the helper types for their return types, e.g. `MaybeSingleQueryBuilder<this>` for `findById()`, `NumberQueryBuilder<this>` for `patch()`, `NumberQueryBuilder<MaybeSingleQueryBuilder<this>>` for `patchById()` and `WithGraphQueryBuilder<this, E>` for `withGraphFetched()`.
 
+Most query builder methods are declared as properties in the typings, e.g. `where: WhereMethod<this>`, so that methods with the same overloads share them. TypeScript doesn't let a subclass override a property with a method (TS2425), so override them on the prototype:
+
+```ts
+MyQueryBuilder.prototype.where = function (this: MyQueryBuilder<Model>, ...args: any[]) {
+  doSomething(args);
+  return (QueryBuilder.prototype.where as any).apply(this, args);
+};
+```
+
 ::: tip
 TIP: Consider using [modifiers](/recipes/modifiers.html#usage-in-a-query) instead of extending the query builder. You can often achieve the same flexibility with both.
 :::
