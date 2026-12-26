@@ -103,6 +103,24 @@ export default (session) => {
       expect(hookResults[0].map((it) => it.id)).toEqual([2]);
     });
 
+    it('should find the row of an upsertGraph() after the hook resets the changes', async () => {
+      const { beforeUpdate } = Person;
+
+      Person.beforeUpdate = async ({ asFindQuery, inputItems }) => {
+        inputItems[0].name = 'Jennifer';
+        hookResults.push(await asFindQuery());
+      };
+
+      try {
+        await Person.query().upsertGraph({ id: 1, name: 'Updated' });
+      } finally {
+        Person.beforeUpdate = beforeUpdate;
+      }
+
+      expect(hookResults).toEqual([[{ id: 1, name: 'Jennifer' }]]);
+      expect(await Person.query().findById(1)).toEqual({ id: 1, name: 'Jennifer' });
+    });
+
     it('should still run runAfter() callbacks added to the find query itself', async () => {
       const { beforeUpdate } = Person;
 
