@@ -57,6 +57,6 @@ Shortcuts:
 - [API reference](https://ditojs.github.io/objection/api/query-builder/)
 - [Example projects](https://github.com/ditojs/objection/tree/main/examples)
 - [Changelog](https://ditojs.github.io/objection/release-notes/changelog.html)
-- [v1 -> v2 -> v3 migration guide](https://ditojs.github.io/objection/release-notes/migration.html)
+- [Migration from 3.x to 4.0](https://ditojs.github.io/objection/release-notes/migration.html)
 - [Contribution guide](https://ditojs.github.io/objection/guide/contributing.html)
 - [Plugins](https://ditojs.github.io/objection/guide/plugins.html)
