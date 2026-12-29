@@ -1,3 +1,4 @@
+import { resolve as resolvePath } from 'node:path';
 import { describe, it, expect, beforeEach } from 'vitest';
 import Knex from 'knex';
 import * as objection from 'objection';
@@ -336,7 +337,7 @@ describe('ManyToManyRelation', () => {
         join: {
           from: 'RelatedModel.ownerId',
           through: {
-            modelClass: '/not/a/path/to/a/model',
+            modelClass: resolvePath(import.meta.dirname, 'files', 'NonexistentJoinModel'),
             from: 'JoinModel.relatedId',
             to: 'JoinModel.ownerId',
           },
@@ -344,7 +345,7 @@ describe('ManyToManyRelation', () => {
         },
       });
     }).toThrow(
-      "OwnerModel.relationMappings.testRelation: Cannot find module '/not/a/path/to/a/model'",
+      `OwnerModel.relationMappings.testRelation: Cannot find module '${resolvePath(import.meta.dirname, 'files', 'NonexistentJoinModel')}'`,
     );
   });
 

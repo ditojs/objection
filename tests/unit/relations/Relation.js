@@ -18,8 +18,8 @@ describe('Relation', () => {
   let RelatedModelNamedExport = null;
 
   beforeEach(() => {
-    delete require.cache[import.meta.dirname + '/files/OwnerModel.js'];
-    delete require.cache[import.meta.dirname + '/files/RelatedModel.js'];
+    delete require.cache[require.resolve('./files/OwnerModel.js')];
+    delete require.cache[require.resolve('./files/RelatedModel.js')];
 
     OwnerModel = require(import.meta.dirname + '/files/OwnerModel');
     RelatedModel = require(import.meta.dirname + '/files/RelatedModel');
@@ -316,7 +316,7 @@ describe('Relation', () => {
         },
       });
     }).toThrow(
-      /OwnerModel\.relationMappings\.testRelation: modelClass: path .*\/tests\/unit\/relations\/files\/InvalidModelManyNamedModels exports multiple models\. Don't know which one to choose\./,
+      `OwnerModel.relationMappings.testRelation: modelClass: path ${import.meta.dirname}/files/InvalidModelManyNamedModels exports multiple models. Don't know which one to choose.`,
     );
   });
 
