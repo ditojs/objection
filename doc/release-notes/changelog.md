@@ -4,6 +4,7 @@
 
 ### Fixes
 
+- `knexIdentifierMapping()` keeps unmapped names like `constructor` and `toString`. It looked them up as inherited object properties, so a column `constructor` became `function Object() { [native code] }` in queries and results [#614](https://github.com/ditojs/objection/pull/614)
 - `asFindQuery()` in static `beforeUpdate` hooks finds the rows of `upsertGraph()` updates whose changes the hook has reset, e.g. a timestamp that is the same again. It resolved to `null`, since the find query was skipped along with the update
 
 ## 4.4.6
