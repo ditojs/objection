@@ -9,6 +9,7 @@ import {
   camelCaseKeys,
   snakeCaseMappers,
   knexSnakeCaseMappers,
+  knexIdentifierMapping,
 } from '../../lib/utils/identifierMapping.js';
 
 import { compose, mixin } from '../../lib/utils/mixin.js';
@@ -348,6 +349,22 @@ describe('utils', () => {
             jsonCol: { foo_bar: 1 },
           },
         ]);
+      });
+
+      it('should keep unmapped names of inherited object properties', () => {
+        const mappers = knexIdentifierMapping({ FIRST_NAME: 'firstName' });
+
+        for (const name of ['constructor', 'toString', 'hasOwnProperty']) {
+          expect(mappers.wrapIdentifier(name, (id) => id)).toBe(name);
+          expect(mappers.postProcessResponse({ [name]: 1 })).toEqual({ [name]: 1 });
+        }
+      });
+
+      it('should map names of inherited object properties', () => {
+        const mappers = knexIdentifierMapping({ DISPLAY_NAME: 'constructor' });
+
+        expect(mappers.wrapIdentifier('constructor', (id) => id)).toBe('DISPLAY_NAME');
+        expect(mappers.postProcessResponse({ DISPLAY_NAME: 1 })).toEqual({ constructor: 1 });
       });
     });
   });
