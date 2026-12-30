@@ -201,6 +201,15 @@ describe('utils', () => {
         underscoreBeforeDigits: true,
       });
 
+      it('should only convert names in upper case with `upperCase: true`', () => {
+        const opt = { upperCase: true };
+
+        expect(camelCase('A_B', opt)).toBe('aB');
+        expect(camelCase('USER_NAME', opt)).toBe('userName');
+        expect(camelCase('aB', opt)).toBe('aB');
+        expect(camelCase('aBC', opt)).toBe('aBC');
+      });
+
       function test(camel, snake, backToCamel) {
         backToCamel = backToCamel || camel;
 
